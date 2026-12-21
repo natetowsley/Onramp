@@ -1,6 +1,9 @@
-import { pageTitle } from 'ember-page-title';
+import type { TOC } from '@ember/component/template-only';
+import type { HealthStatus } from '../routes/application';
 
-<template>
+const Application: TOC<{ Args: { model: HealthStatus } }> = <template>
   <h1>Onramp</h1>
   <p>Backend status: {{@model.status}}</p>
-</template>
+</template>;
+
+export default Application;
