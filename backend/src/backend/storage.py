@@ -5,10 +5,11 @@ from uuid import uuid4
 
 from backend.config import settings
 
+
 class LocalStorage:
     """Used for development, swapped for S3 upon deployment"""
 
-    def __inin__(self, root: Path) -> None:
+    def __init__(self, root: Path) -> None:
         self.root = root
 
     def save(self, data: BinaryIO, suffix: str) -> str:
@@ -34,5 +35,6 @@ class LocalStorage:
     def open(self, key: str) -> BinaryIO:
         return (self.root / key).open("rb")
 
-    def get_storage() -> LocalStorage:
-        return LocalStorage(settings.storage_dir)
+
+def get_storage() -> LocalStorage:
+    return LocalStorage(settings.storage_dir)
