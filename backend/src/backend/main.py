@@ -2,8 +2,10 @@ from fastapi import FastAPI, Response
 from fastapi.middleware.cors import CORSMiddleware
 
 from backend.db import check_db
+from backend.routers import imports
 
 app = FastAPI(title="Onramp API")
+app.include_router(imports.router)
 
 app.add_middleware(
     CORSMiddleware,

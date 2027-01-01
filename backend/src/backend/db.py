@@ -1,5 +1,8 @@
+from collections.abc import Iterator
+
 from sqlalchemy import create_engine, text
 from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import Session, sessionmaker
 
 from backend.config import settings
 
@@ -13,3 +16,11 @@ def check_db() -> bool:
         return True
     except SQLAlchemyError:
         return False
+
+
+SessionLocal = sessionmaker(bind=engine, expire_on_commit=False)
+
+
+def get_session() -> Iterator[Session]:
+    with SessionLocal() as session:
+        yield session
